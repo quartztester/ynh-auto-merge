@@ -1,0 +1,20 @@
+name: auto-merge-bot-bumps
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge green yunohost-bot bumps
+        env:
+          GH_TOKEN: ${{ secrets.PAT }}
+          APPS: YunoHost-Apps/opengym_ynh
+          DRY_RUN: "0"
+        run: python3 auto_merge.py
